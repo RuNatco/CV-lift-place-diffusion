@@ -1,0 +1,17 @@
+{
+  "teacher": "sd2-community/stable-diffusion-2-1-base",
+  "teacher_revision": "4e63672c03103b6c636b8fb4119ba982469b2955",
+  "student": "nota-ai/bk-sdm-v2-tiny",
+  "student_revision": "68277af553777858cd47e133f92e4db47321bc74",
+  "clip": "openai/clip-vit-base-patch32",
+  "clip_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "train_csv": "data/laion/metadata.csv",
+  "coco_images": "data/coco/val2014",
+  "coco_annotations": "data/coco/annotations/captions_val2014.json",
+  "train_n": 10000, "eval_n": 500, "seed": 42,
+  "micro_batch": 8, "batch": 32, "workers": 4,
+  "lr": 0.00001, "feature_weight": 1.0, "output_weight": 1.0,
+  "steps": 3000, "save_every": 500,
+  "inference_steps": 25, "guidance": 7.5, "generation_batch": 4,
+  "metric_batch": 16, "bench_n": 50
+}
