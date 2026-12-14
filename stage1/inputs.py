@@ -33,6 +33,11 @@ def experiment(root):
     config = json.loads((root / "config.json").read_text())
     excluded = {"train_csv", "coco_images", "coco_annotations", "workers", "save_every"}
     core = {k: v for k, v in config.items() if k not in excluded}
+    # Exact pins are already hashed via revisions.json. Keep pre-pin run IDs stable.
+    for model, sha in json.loads((root / "revisions.json").read_text()).items():
+        key = model + "_revision"
+        if sha and core.get(key) == sha:
+            del core[key]
     local_hashes = {}
     for key in ("teacher", "student", "clip"):
         folder = Path(config[key])

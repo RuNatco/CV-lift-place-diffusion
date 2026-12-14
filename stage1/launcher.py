@@ -35,8 +35,17 @@ class Run:
 
     def prepare(self, config, download):
         path = self.root / "config.json"
-        if path.exists() and json.loads(path.read_text()) != config:
-            raise ValueError("Изменились параметры. Используйте новое имя --run.")
+        if path.exists():
+            previous = json.loads(path.read_text())
+            revisions = self.root / "revisions.json"
+            if previous != config and revisions.exists():
+                # Older runs recorded the resolved SHAs only in revisions.json.
+                for model, sha in json.loads(revisions.read_text()).items():
+                    key = model + "_revision"
+                    if sha and key in config:
+                        previous.setdefault(key, sha)
+            if previous != config:
+                raise ValueError("Изменились параметры. Используйте новое имя --run.")
         write_json(self.root / "budget.json", budget(config))
         write_json(path, config)
         if download and not (self.root / "data.ready").exists():

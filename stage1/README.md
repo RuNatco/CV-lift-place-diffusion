@@ -8,6 +8,22 @@
 
 baseline — SD 2.1 Base. tiny_pretrained — исходный опубликованный BK-SDM-Tiny v2, уже обученный авторами обычной дистилляцией, без наших дополнительных шагов. Для него загружается U-Net из той же student_revision, с которой начинается дообучение. VAE, текстовый энкодер, DDIM, подписи COCO и seed одинаковы с дообученными вариантами. Это позволяет измерить изменение качества относительно начального студента.
 
+## Результаты первого запуска
+
+[Отчёт и графики](results/README.md) · [Метрики](results/results.csv) · [Все 500 пар генераций](results/gallery.md)
+
+В первом запуске оценивали SD 2.1 Base и Tiny после KD. Оценку исходного Tiny добавили в код позже. В опубликованной таблице Stage 1 для него нет замеров.
+
+## Версии моделей
+
+В [config.json](config.json) закреплены ревизии из [первого запуска](results/revisions.json). Для исходного Tiny и начала обучения KD используется один и тот же U-Net.
+
+| Модель | Параметр | Коммит Hugging Face |
+|---|---|---|
+| `sd2-community/stable-diffusion-2-1-base` | `teacher_revision` | [`4e63672c03103b6c636b8fb4119ba982469b2955`](https://huggingface.co/sd2-community/stable-diffusion-2-1-base/tree/4e63672c03103b6c636b8fb4119ba982469b2955) |
+| `nota-ai/bk-sdm-v2-tiny` | `student_revision` | [`68277af553777858cd47e133f92e4db47321bc74`](https://huggingface.co/nota-ai/bk-sdm-v2-tiny/tree/68277af553777858cd47e133f92e4db47321bc74) |
+| `openai/clip-vit-base-patch32` | `clip_revision` | [`3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`](https://huggingface.co/openai/clip-vit-base-patch32/tree/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268) |
+
 ## Установка и запуск
 
 Скопируйте эту папку целиком на сервер и откройте в ней терминал. Внешние файлы проекта не требуются. Нужна одна NVIDIA GPU с BF16, расчёт на A100 80 ГБ. Пример для Linux, Python 3.11.9+ и драйвера с поддержкой CUDA 12.4.
@@ -26,7 +42,7 @@ python run_stage1.py --gpu 0
 
 Скрипт загружает открытые архивы BK-SDM preprocessed_11k и COCO val2014. Модели и метрики требуют доступа к Hugging Face и Torch Hub либо подготовленных кешей. Ориентир по свободному месту с запасом на архивы и чекпойнты — 100 ГБ. Для готовых данных задайте в config.json поля train_csv, coco_images, coco_annotations и добавьте --local-data. CSV должен содержать file_name и text в UTF-8. Пути изображений задаются относительно CSV или абсолютными. Для COCO нужны каталог val2014 и captions_val2014.json.
 
-По умолчанию используются 10 000 пар LAION-Aesthetics, 500 подписей COCO, разрешение 512 × 512, seed 42, batch 32 и 3 000 шагов на вариант. Не меняйте параметры, если планируете объединять результаты с другими экспериментами. Для фиксации конкретных коммитов моделей в config.json доступны teacher_revision, student_revision, clip_revision. Точные версии сохраняются в revisions.json.
+По умолчанию используются 10 000 пар LAION-Aesthetics, 500 подписей COCO, разрешение 512 × 512, seed 42, batch 32 и 3 000 шагов на вариант. Не меняйте параметры, если планируете объединять результаты с другими экспериментами. Фактические версии моделей сохраняются в `runs/block1/revisions.json`.
 
 ## Результаты и восстановление
 
