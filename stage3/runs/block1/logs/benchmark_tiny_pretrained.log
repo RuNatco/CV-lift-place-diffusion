@@ -1,0 +1,2 @@
+NVIDIA A100-SXM4-80GB 2.6.0+cu124
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  17%|█▋        | 1/6 [00:00<00:01,  2.83it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.37it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 11.27it/s]
